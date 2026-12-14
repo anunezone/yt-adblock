@@ -83,17 +83,17 @@ Esses cenários não são promessas em prosa: estão no simulador (`tests/engine
 ## Arquitetura
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph pagina["Página do YouTube"]
-        direction TB
+        direction LR
         MAIN["MAIN world<br/>inject.js · engine.js"]
         ISO["Mundo isolado<br/>content.js · bridge.js"]
     end
 
-    MAIN -->|"remove anúncios<br/>antes do player ler"| PLAYER["Player<br/>youtubei/v1"]
+    MAIN -->|"remove anúncios antes<br/>do player ler"| PLAYER["Player<br/>youtubei/v1"]
     ISO -->|"plano B: silencia,<br/>acelera, clica Pular"| PLAYER
-    ISO <-->|"lat_* no storage"| BG["Service worker<br/>background.js"]
     MAIN -->|"setPlaybackRate"| PLAYER
+    ISO <-->|"lat_* no storage"| BG["Service worker<br/>background.js"]
     BG -->|"7 regras DNR"| NET["Rede<br/>doubleclick · ads"]
     BG -->|"diagnóstico"| NATIVE["App nativo (Safari)<br/>diagnostics.jsonl"]
 ```
