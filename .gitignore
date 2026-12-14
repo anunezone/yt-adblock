@@ -1,0 +1,9 @@
+# Saída do build.sh (app assinado + binários universais) — reproduzível com ./build.sh
+build/
+
+# Sistema e dependências
+.DS_Store
+node_modules/
+
+# Logs e temporários
+*.log

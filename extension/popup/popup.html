@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>YT AdBlock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon-64.png" alt="" width="32" height="32">
+    <div>
+      <h1>YT AdBlock</h1>
+      <p id="status" class="status">Carregando…</p>
+    </div>
+  </header>
+
+  <section id="outdated" class="notice" hidden>
+    <p>A extensão foi atualizada. Recarregue esta aba para usar a versão nova.</p>
+    <button id="reload-tab" type="button">Recarregar aba</button>
+  </section>
+
+  <section id="access" class="notice" hidden>
+    <p>O Safari ainda não deixou a extensão rodar no YouTube, por isso os anúncios continuam.</p>
+    <button id="grant" type="button">Permitir no YouTube</button>
+  </section>
+
+  <div class="card">
+    <label class="toggle">
+      <span>Bloquear anúncios</span>
+      <input type="checkbox" id="enabled" role="switch">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </div>
+
+  <h2>Atraso nas lives</h2>
+  <div class="card">
+    <div class="modes" id="modes" role="radiogroup" aria-label="Modo de redução de atraso"></div>
+    <p class="mode-desc" id="mode-desc"></p>
+    <div class="band" id="band" hidden>
+      <label for="band-slider">Buffer guardado: <strong id="band-value">3,0 s</strong></label>
+      <input id="band-slider" type="range" min="1" max="6" step="0.5">
+    </div>
+  </div>
+
+  <section id="stall-hint" class="notice warn" hidden>
+    <p>A live travou algumas vezes neste modo. Quer usar o Automático, que guarda mais folga?</p>
+    <button id="stall-accept" type="button">Usar o Automático</button>
+  </section>
+
+  <section id="live-panel" hidden>
+    <div class="stats three">
+      <div><strong id="live-latency">–</strong><span>atraso</span></div>
+      <div><strong id="live-buffer">–</strong><span>buffer</span></div>
+      <div><strong id="live-rate">–</strong><span>velocidade</span></div>
+    </div>
+    <p class="live-status" id="live-status"></p>
+    <div class="actions">
+      <button id="go-live" type="button">Ir para o ao vivo</button>
+      <button id="copy-diag" type="button" class="secondary">Copiar diagnóstico</button>
+    </div>
+  </section>
+  <p class="live-info" id="live-info"></p>
+
+  <details class="card indicators">
+    <summary>Indicadores no player</summary>
+    <label class="check"><input type="checkbox" data-key="showLatency"> Atraso</label>
+    <label class="check"><input type="checkbox" data-key="showHealth"> Buffer</label>
+    <label class="check"><input type="checkbox" data-key="showPlaybackRate"> Velocidade</label>
+    <label class="check"><input type="checkbox" data-key="showBadge"> Atraso no ícone da barra</label>
+  </details>
+
+  <h2>Anúncios bloqueados</h2>
+  <section class="stats">
+    <div>
+      <strong id="page-count">–</strong>
+      <span>nesta aba</span>
+    </div>
+    <div>
+      <strong id="total-count">0</strong>
+      <span>no total</span>
+    </div>
+  </section>
+
+  <p class="hint" id="hint"></p>
+  <p class="version" id="version"></p>
+
+  <script src="../latency/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
